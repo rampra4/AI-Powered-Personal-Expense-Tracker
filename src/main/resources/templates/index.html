@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="header.css">
+   
+</head>
+<body>
+    <div class="heading">
+        <div class="logo"><p>Expense Tracker </p></div>
+        
+
+        <div class="aiCall">
+            <p> <a th:href="@{CallingAi}" class="head">TrAi </a> </p>
+        </div>
+    </div>
+
+    <div class="mainPart">
+        <h3>Welcome to your personal Expense tracker </h3>
+        <p>Add Transactions </p>
+        <a class="inexbut" th:href="@{addIncomeTr}"> Incomming </a>
+        <a class="inexbut" th:href="@{addExpenseTr}"> Expense </a><br><br>
+
+        <p>Get the all Details about the transactions </p>
+        <a class="inexbut"  th:href="@{get-income-transaction}"> Incomming </a>
+        <a  class="inexbut" th:href="@{get-expense-transaction}"> Expense </a><br><br>
+        <br>
+        <form th:action="@{/check-available-amount}" method="get">
+            <button class="submitBut" type="submit">Check Available Balance</button>
+        </form>
+    </div>
+    <div class="quoat">
+        <p>“Spend with intention, save with discipline.”</p>
+    </div>
+</body>
+</html>

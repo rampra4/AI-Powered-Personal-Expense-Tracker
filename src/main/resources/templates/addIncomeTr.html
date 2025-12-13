@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="header.css">
+   
+</head>
+<body>
+   <div class="heading">
+        <div class="logo"><p> <a th:href="@{index}" class="head">Expense Tracker</a> </p></div>
+        
+
+        <div class="aiCall">
+            <p> <a th:href="@{CallingAi}" class="head">TrAi </a> </p>
+        </div>
+    </div>
+    <div class="mainPart">
+    <p>Enter the Details of income transaction </p>
+
+    <form th:action="@{/add-income-transaction}" th:object="${incomeDto}" method="post">
+
+        <label for="amount" > Amount :</label>
+        <input class="inputinex" type="text" th:field="*{amount}" placeholder="add amount "><br>
+
+        <label for="sender" > Source :</label>
+        <input class="inputinex" type="text" th:field="*{sender}" placeholder="From where the amount you get "><br>
+
+        <label for="paymentMode" > PaymentMode :</label>
+        <select class="inputinex" name="paymentMode" id="" th:field="*{paymentMode}"  required>
+            <option value="" disabled selected >Select PaymentMode</option>
+            <option value="Online">Online</option>
+            <option value="Cash">Cash</option>
+        </select><br>
+        
+
+        <label for="date">Date :</label>
+        <input class="inputinex" type="date" name="" id="" th:field="*{date}"><br>
+        
+        <button class="submitBut" type="submit">Add</button>
+
+    </form>
+    </div>
+</body>
+</html>

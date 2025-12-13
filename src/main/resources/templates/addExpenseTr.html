@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="header.css">
+</head>
+<body>
+   <div class="heading">
+        <div class="logo"><p> <a th:href="@{index}" class="head">Expense Tracker</a> </p></div>
+        
+
+        <div class="aiCall">
+            <p> <a th:href="@{CallingAi}" class="head">TrAi </a> </p>
+        </div>
+    </div>
+    <div class="mainPart">
+    <p>Enter the datails of Expense transaction </p>
+
+    <form th:action="@{/add-expense-transaction}" th:object="${expenseDto}" method="post">
+
+        <label for="amount" > Amount :</label>
+        <input class="inputinex" type="text" th:field="*{amount}" placeholder="add amount "><br>
+
+        <label for="reason" > Reason :</label>
+        <input class="inputinex" type="text" th:field="*{reason}" placeholder="where the amount is paid"><br>
+
+        <label for="date">Date</label>
+        <input class="inputinex" type="date" name="" id="" th:field="*{date}"><br>
+
+        <button class="submitBut" type="submit">Add</button>
+    </form>
+
+    </div>
+</body>
+</html>

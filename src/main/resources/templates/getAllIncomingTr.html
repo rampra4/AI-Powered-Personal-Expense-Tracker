@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="table.css">
+</head>
+<body>
+     <div class="heading">
+        <div class="logo"><p> <a th:href="@{index}" class="head">Expense Tracker</a> </p></div>
+        
+
+        <div class="aiCall">
+            <p> <a th:href="@{CallingAi}" class="head">TrAi </a> </p>
+        </div>
+    </div>
+    <div class="dataPart">
+    <h3>Income Amount Data </h3>
+    <table class="tableSt">
+        <thead>
+             <tr>
+                <th class="tableHead">Amount</th>
+                <th class="tableHead">Source</th>
+                <th class="tableHead">Payment Mode</th>
+                <th class="tableHead">Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="income : ${incomeDto}">
+                <td class="tableDataR" th:text="${income.amount}"></td>
+                <td class="tableDataR" th:text="${income.sender}"></td>
+                <td class="tableDataR" th:text="${income.paymentMode}"></td>
+                <td class="tableDataR" th:text="${income.date}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+   
+
+    </div>
+</body>
+</html>

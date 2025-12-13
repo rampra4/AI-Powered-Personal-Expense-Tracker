@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot</title>
+    <link rel="stylesheet" href="header.css">
+    <style>
+       
+
+    </style>
+</head>
+<body>
+    <div class="heading">
+        <p> <a th:href="@{index}" class="head">Expense Tracker</a> </p>
+    </div>
+<div class="chat-container">
+    <h2 class="topic">AI Chatbot</h2>
+
+    <!-- Chat history -->
+    <div class="chat-box">
+        <p class="user-query" th:text="${queryModel.query}"></p>
+        <p class="ai-response" th:text="${queryModel.response}"></p>
+        <div th:if="${error}" class="alert alert-danger">
+            <span th:text="${error}"></span>
+        </div>
+    </div>
+
+    <!-- Query form -->
+    <!-- <form th:action="@{/ToolCallingAi}" method="post" th:object="${queryModel}" onsubmit="clearInput()">
+        <label for="query">Enter your query:</label><br>
+        <input type="text" id="query" th:field="*{query}" required><br><br>
+        <button type="submit">Ask AI</button>
+    </form> -->
+    <form th:action="@{/ToolCallingAi}" method="post" th:object="${queryModel}" onsubmit="clearInput()">
+    <input type="text" id="que" th:field="*{query}" required>
+    <button type="submit" class="submitBut">Ask AI</button>
+    </form>
+
+     <!-- <br><br>
+    <a th:href="@{index}" class="but">home</a> -->
+</div>
+
+<script>
+    function clearInput() {
+        // Clear the input field after form submission
+        document.getElementById("que").innerText = "";
+    }
+</script>
+
+</body>
+</html>

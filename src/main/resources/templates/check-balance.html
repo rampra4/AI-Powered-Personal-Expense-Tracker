@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="header.css">
+</head>
+<body>
+    <div class="heading">
+        <div class="logo"><p> <a th:href="@{index}" class="head">Expense Tracker</a> </p></div>
+        
+
+        <div class="aiCall">
+            <p> <a th:href="@{CallingAi}" class="head">TrAi </a> </p>
+        </div>
+    </div>
+    <div class="mainPart">
+        <h3>Available Balance </h3>
+        <p th:text="${balance}"></p>
+        <div class="errorMsg">
+        <p th:if="${errorMessage != null}" >
+            <p th:text="${errorMessage}" >
+                Error message 
+            </p>    
+        </p>
+        </div>
+
+        
+    </div>
+</body>
+</html>
