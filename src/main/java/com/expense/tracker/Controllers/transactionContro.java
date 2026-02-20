@@ -95,6 +95,14 @@ public class transactionContro {
         return "check-balance";
     }
 
+
+    // @GetMapping("getTotalByType/{type}")
+    // public String getTotalByType(@PathVariable String type) {
+    //     double totalAmount = transactionService.getTotalAmount(type.toUpperCase());
+    //     return "Total amount for " + type + ": " + totalAmount;
+    // }
+    
+
     //  @GetMapping("/check-available-amount/error")
     // public String showError(Model model){
     //     model.addAttribute("errorMessage" , "You don't have sufficient balance to spend that amount");

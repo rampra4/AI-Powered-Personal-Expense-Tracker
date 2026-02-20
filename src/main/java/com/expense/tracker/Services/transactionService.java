@@ -20,7 +20,10 @@ public class transactionService {
     @Autowired
     private ModelMapper modelMapper;
 
-  
+    public double getTotalAmount(String type) {
+        type = type.toUpperCase();
+        return transactionRepo.getTotalAmountBytypeoftransaction(type);
+    }
 
     public List<IncomeDto> getIncomeDetails() {
         // List<TransactionEntity> incomeDetail = transactionRepo.findBytypeoftransaction("INCOME");
@@ -60,18 +63,9 @@ public class transactionService {
     }
 
     public Double getAmountLeft(){
-
-        double totalInAmount = 0.0;
-        List<TransactionEntity> transactions= transactionRepo.findBytypeoftransaction("INCOME");
-        for(TransactionEntity tr : transactions){
-            totalInAmount += tr.getAmount();
-        }
-
-        double totalExAmount = 0.0;
-        List<TransactionEntity> transactions2 = transactionRepo.findBytypeoftransaction("EXPENSE");
-        for(TransactionEntity tr : transactions2){
-            totalExAmount += tr.getAmount();
-        }
+        double totalInAmount = transactionRepo.getTotalAmountBytypeoftransaction("INCOME");
+        double totalExAmount = transactionRepo.getTotalAmountBytypeoftransaction("EXPENSE");
+       
         if(totalInAmount < totalExAmount){
             return -1.0;
         }
